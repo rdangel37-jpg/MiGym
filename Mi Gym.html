@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Gym</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{--bg:#EEF1F7;--card:#fff;--ink:#16193A;--mute:#5B6080;--pri:#3B34D9;--onpri:#fff;--acc:#00A6C8;--line:#D9DDEB;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142B;--card:#1D2040;--ink:#EEF0FF;--mute:#9AA0C8;--pri:#7C77FF;--onpri:#12142B;--acc:#38D4F0;--line:#32365F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12142B;--card:#1D2040;--ink:#EEF0FF;--mute:#9AA0C8;--pri:#7C77FF;--onpri:#12142B;--acc:#38D4F0;--line:#32365F;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Barlow,system-ui,sans-serif;padding-bottom:84px}
+h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;margin:0;line-height:1}
+header{padding:18px 16px 8px}
+h1{font-size:44px;font-weight:800;letter-spacing:.5px}
+.sub{color:var(--mute);margin:4px 0 12px}
+.seg{display:flex;gap:6px}
+.seg button,.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 15px Barlow,sans-serif}
+.seg button.on,.chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+main{padding:8px 16px;max-width:560px;margin:0 auto}
+.days{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}
+.days .chip{white-space:nowrap}
+h2{font-size:30px;font-weight:800;margin:6px 0 10px}
+.ex{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px;border-left:5px solid var(--line)}
+.ex.ok{border-left-color:var(--acc)}
+.ex b{font-size:17px}
+.ex a{color:var(--pri);font-size:14px;text-decoration:underline}
+.row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.set{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 18px "Barlow Condensed",sans-serif}
+.set.on{background:var(--acc);border-color:var(--acc);color:#fff}
+input{width:84px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Barlow,sans-serif}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;background:var(--pri);color:var(--onpri);border-radius:14px;padding:15px;font:800 20px "Barlow Condensed",sans-serif;letter-spacing:.5px;margin:12px 0}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.card small{color:var(--mute)}
+.big{font:800 40px "Barlow Condensed",sans-serif;color:var(--pri)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:600 12px Barlow,sans-serif;padding:8px 0;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button.on{color:var(--pri);background:var(--bg)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;display:none}
+.mini{border:1.5px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;padding:8px 10px;font:600 14px Barlow,sans-serif}
+select{padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Barlow,sans-serif}
+input[type=time],input[type=text]{width:auto;min-width:0}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tile{width:46px;height:46px;border-radius:12px;background:var(--bg);color:var(--pri);display:grid;place-items:center;flex:none}
+h1 .ic,h2 .ic{color:var(--pri);vertical-align:-5px}
+.btn .ic,.card .ic{vertical-align:-4px;margin-right:6px}
+.chip .ic{vertical-align:-3px;margin-right:6px}
+.tile .ic{margin:0;vertical-align:0}
+nav a.nl{flex:1;color:var(--mute);font:600 12px Barlow,sans-serif;padding:8px 0;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style></head>
+<body>
+<header>
+<h1>Mi Gym</h1>
+<p class="sub" id="sub"></p>
+<div class="seg"><button id="m1">Semana de descanso</button><button id="m2">Semana de trabajo</button></div>
+</header>
+<main id="v"></main>
+<div id="toast"></div>
+<nav id="nav"></nav>
+<script>
+const LEG=[["Sentadilla o prensa de piernas"],["Peso muerto rumano"],["Zancadas"],["Elevación de talones"],["Plancha (segundos)"]];
+const D=[
+{n:"Piernas y glúteos",ex:LEG},
+{n:"Empuje",ex:[["Press de pecho"],["Press inclinado con mancuernas"],["Press de hombros con mancuernas"],["Extensión de tríceps en polea"]]},
+{n:"Jalón",ex:[["Jalón al pecho"],["Remo sentado en polea"],["Face pull"],["Curl de bíceps con mancuernas"]]},
+{n:"Piernas ligero",ex:LEG},
+{n:"Cuerpo completo corto",ex:[["Sentadilla"],["Press de pecho"],["Jalón al pecho"],["Press de hombros con mancuernas"]]}
+];
+const K="migym1";
+const IC={
+dumb:'<path d="M6 8v8M3.5 10v4M18 8v8M20.5 10v4M6 12h12"/>',
+barbell:'<path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/>',
+squat:'<circle cx="10" cy="4.5" r="1.8"/><path d="M10 7l1.5 5-4 3v5M11.5 12l4 2.5V20M4 9h6"/>',
+lunge:'<circle cx="11" cy="4" r="1.8"/><path d="M11 6.5v6M11 12.5l-4.5 3v5M11 12.5l5 1.5 1 5.5"/>',
+calf:'<path d="M12 19V5M6 11l6-6 6 6M5 21h14"/>',
+plank:'<circle cx="5.5" cy="9" r="1.8"/><path d="M8 11l12 4M8 11v7M20 15v3M3 19h19"/>',
+press:'<path d="M4 4h16M12 8v13M8 12l4-4 4 4"/>',
+tri:'<path d="M6 3v9l6 4 6-3M18 13v7"/>',
+pull:'<path d="M4 4h16M12 4v8M6 12h12M7 12l-1 6M17 12l1 6"/>',
+row:'<path d="M3 12h13M16 8v8M16 12h5M3 8v8"/>',
+push:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+body:'<circle cx="12" cy="4" r="1.8"/><path d="M12 6v8M5 9h14M12 14l-4 7M12 14l4 7"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+pill:'<rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/>',
+chart:'<path d="M3 20h18M6 17v-5M11 17V8M16 17v-9"/>',
+music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+share:'<path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/>'
+};
+const ic=(k,s=22)=>`<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${IC[k]||IC.dumb}</svg>`;
+const SEG=["squat","push","pull","squat","body"];
+const YM=/Android/i.test(navigator.userAgent)?"intent://music.youtube.com/#Intent;scheme=https;package=com.google.android.apps.youtube.music;S.browser_fallback_url=https%3A%2F%2Fmusic.youtube.com%2F;end":/iPhone|iPad|iPod/i.test(navigator.userAgent)?"youtubemusic://":"https://music.youtube.com/";
+const NI={hoy:"dumb",plan:"cal",sup:"pill",prog:"chart",mas:"chat",mus:"music"};
+const icx=n=>{n=n.toLowerCase();return /sentadilla|prensa/.test(n)?"squat":/zancada/.test(n)?"lunge":/talones/.test(n)?"calf":/plancha/.test(n)?"plank":/peso muerto|press de pecho/.test(n)?"barbell":/inclinado|curl/.test(n)?"dumb":/hombros/.test(n)?"press":/tr[ií]ceps/.test(n)?"tri":/jal[oó]n|face/.test(n)?"pull":/remo/.test(n)?"row":"dumb"};
+let S={tab:"hoy",day:0,mode:"descanso",sets:{},kg:{},hist:[],sup:[],taken:{},plan:{descanso:[["Miércoles","20:00","21:15"],["Jueves","20:00","21:15"],["Viernes","20:00","21:15"]],trabajo:[["Miércoles","21:30","23:00"],["Jueves","21:30","23:00"],["Viernes","21:30","23:00"],["Lunes","21:30","23:00"],["Martes","21:30","23:00"]]}};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const yt=n=>"https://www.youtube.com/results?search_query="+encodeURIComponent("cómo hacer "+n+" técnica correcta");
+const ymu=q=>"https://music.youtube.com/search?q="+encodeURIComponent(q);
+const nd=()=>S.plan[S.mode].length;
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2200)};
+
+function hoy(){
+ if(S.day>=nd())S.day=0;
+ const d=D[S.day];
+ let h='<div class="days">'+D.slice(0,nd()).map((x,i)=>`<button class="chip ${i===S.day?"on":""}" onclick="S.day=${i};save();draw()">${ic(SEG[i],16)}Día ${i+1}</button>`).join("")+"</div>";
+ h+=`<h2>${ic(SEG[S.day],28)} ${d.n}</h2>`;
+ d.ex.forEach((e,i)=>{
+  const k=S.day+"|"+i,s=S.sets[k]||[0,0,0],ok=s.every(Boolean);
+  h+=`<div class="ex ${ok?"ok":""}"><div class="row" style="margin:0"><span class="tile">${ic(icx(e[0]),26)}</span><div><b>${e[0]}</b><br><a href="${yt(e[0])}" target="_blank" rel="noopener">ver técnica</a></div></div>
+  <div class="row">${[0,1,2].map(j=>`<button class="set ${s[j]?"on":""}" aria-label="Serie ${j+1}" onclick="tg('${k}',${j})">${j+1}</button>`).join("")}
+  <input type="number" inputmode="decimal" placeholder="kg" value="${S.kg[e[0]]||""}" onchange="S.kg['${e[0]}']=this.value;save()"></div></div>`;
+ });
+ h+=`<div class="card"><small>Cierre</small><br>${ic("heart",18)} Cardio por intervalos: 1 minuto fuerte, 1 minuto suave, 10 a 15 minutos.</div>`;
+ h+=`<button class="btn" onclick="fin()">Terminar sesión</button>`;
+ return h;
+}
+function tg(k,j){const s=S.sets[k]||[0,0,0];s[j]=s[j]?0:1;S.sets[k]=s;save();draw()}
+function fin(){
+ const d=D[S.day];let n=0;
+ d.ex.forEach((e,i)=>{(S.sets[S.day+"|"+i]||[]).forEach(v=>n+=v)});
+ const kg={};d.ex.forEach(e=>{if(S.kg[e[0]])kg[e[0]]=S.kg[e[0]]});
+ S.hist.unshift({t:Date.now(),d:d.n,s:n,kg});
+ S.hist=S.hist.slice(0,200);S.sets={};S.day=(S.day+1)%nd();save();
+ toast("Sesión guardada. ¡Buen trabajo!");draw();
+}
+const WD=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+let ED=false;
+function plan(){
+ const P=S.plan[S.mode];
+ let h=`<h2>${ic("cal",28)} Mi semana</h2>`;
+ if(!ED){
+  h+=P.map((x,i)=>`<div class="card" onclick="S.day=${i};S.tab='hoy';save();draw()"><div class="row" style="margin:0"><span class="tile">${ic(SEG[i],26)}</span><div><b>${x[0]}</b>: Día ${i+1}<br><small>${D[i].n}, ${x[1]} a ${x[2]}</small></div></div></div>`).join("");
+  return h+`<p class="sub">Toca un día para abrirlo.</p><button class="btn alt" onclick="ED=true;draw()">Editar días y horarios</button>`;
+ }
+ h+=P.map((x,i)=>`<div class="card">${ic(SEG[i],18)} <b>Día ${i+1}: ${D[i].n}</b><div class="row"><select aria-label="Día" onchange="pe(${i},0,this.value)">${WD.map(w=>`<option ${w===x[0]?"selected":""}>${w}</option>`).join("")}</select><input type="time" aria-label="Inicio" value="${x[1]}" onchange="pe(${i},1,this.value)"><input type="time" aria-label="Fin" value="${x[2]}" onchange="pe(${i},2,this.value)">${i===P.length-1&&P.length>1?`<button class="mini" onclick="pd()">Quitar</button>`:""}</div></div>`).join("");
+ if(P.length<5)h+=`<button class="btn alt" onclick="pa()">Agregar día</button>`;
+ return h+`<button class="btn" onclick="ED=false;draw()">Listo</button>`;
+}
+function pe(i,j,v){S.plan[S.mode][i][j]=v;save()}
+function pd(){S.plan[S.mode].pop();S.day=0;save();draw()}
+function pa(){S.plan[S.mode].push(["Lunes","21:30","23:00"]);save();draw()}
+const SUG=[["Creatina","apoya la fuerza y el músculo"],["Proteína en polvo","ayuda a llegar a tu proteína diaria"],["Vitamina D","apoya huesos y defensas"],["Omega-3","apoya el corazón y la recuperación"],["Magnesio","apoya el descanso muscular y el sueño"],["Multivitamínico","cubre vacíos de la dieta"]];
+const today=()=>new Date().toLocaleDateString("en-CA");
+function sup(){
+ const t=today(),tk=S.taken[t]||[],now=new Date().toTimeString().slice(0,5);
+ const L=[...S.sup].sort((a,b)=>a.h.localeCompare(b.h));
+ const pend=L.filter(x=>!tk.includes(x.id));
+ let h=`<h2>${ic("pill",28)} Vitaminas y suplementos</h2>`;
+ h+=L.length?`<div class="card"><div class="big">${L.length-pend.length}/${L.length}</div><small>tomados hoy${pend.length?"":". ¡Todo al día!"}</small></div>`:`<div class="card">Aún no agregas nada. Elige una idea o escribe la tuya.</div>`;
+ h+=L.map(x=>{const ok=tk.includes(x.id),late=!ok&&x.h<=now;return `<div class="ex ${ok?"ok":""}"><div class="row" style="margin:0"><button class="set ${ok?"on":""}" aria-label="Marcar como tomado" onclick="tk2(${x.id})">✓</button><span class="tile">${ic("pill",24)}</span><div style="flex:1"><b>${x.n}</b>${late?`<br><small>¡toca ahora!</small>`:""}</div><button class="mini" onclick="sx(${x.id})">Quitar</button></div><div class="row"><input type="text" aria-label="Dosis" placeholder="Dosis (ej. 5 g)" value="${(x.d||"").replace(/"/g,"&quot;")}" style="flex:1;min-width:120px" onchange="su(${x.id},'d',this.value)"><input type="time" aria-label="Hora" value="${x.h}" onchange="su(${x.id},'h',this.value)"></div></div>`}).join("");
+ h+=`<h2>Agregar</h2><div class="card"><div class="row" style="margin:0"><input id="sn" type="text" placeholder="Nombre" style="flex:1;min-width:120px"><input id="sd" type="text" placeholder="Dosis" style="width:100px"><input id="sh" type="time" value="09:00"></div><button class="btn" onclick="sa()">Agregar suplemento</button></div>`;
+ const ids=SUG.filter(s=>!S.sup.some(x=>x.n===s[0]));
+ if(ids.length)h+=`<h2>Ideas</h2>`+ids.map(s=>`<div class="card"><div class="row" style="margin:0"><span class="tile">${ic("pill",24)}</span><div style="flex:1"><b>${s[0]}</b><br><small>${s[1]}</small></div><button class="mini" onclick="sq('${s[0]}')">Agregar</button></div></div>`).join("");
+ return h+`<div class="card"><small>Son ideas generales, no una receta. Consulta la dosis y si te convienen con tu médico o nutricionista.</small></div>`;
+}
+function tk2(id){const t=today(),a=S.taken[t]||[];S.taken[t]=a.includes(id)?a.filter(x=>x!==id):[...a,id];save();draw()}
+function sx(id){S.sup=S.sup.filter(x=>x.id!==id);save();draw()}
+function su(id,k,v){const x=S.sup.find(y=>y.id===id);if(x){x[k]=v||(k==="h"?"09:00":"");save();draw()}}
+function sq(n){S.sup.push({id:Date.now(),n,d:"",h:"09:00"});save();draw()}
+function sa(){const n=$("#sn").value.trim();if(!n){toast("Escribe el nombre");return}S.sup.push({id:Date.now(),n,d:$("#sd").value.trim(),h:$("#sh").value||"09:00"});save();draw()}
+function prog(){
+ const sem=S.hist.filter(x=>Date.now()-x.t<6048e5).length;
+ const best={};S.hist.forEach(x=>Object.entries(x.kg).forEach(([e,v])=>{if(!best[e]||+v>+best[e])best[e]=v}));
+ let h=`<h2>${ic("chart",28)} Progreso</h2><div class="card"><div class="big">${sem}</div><small>sesiones en los últimos 7 días</small></div>`;
+ if(!S.hist.length)return h+`<div class="card">Aún no hay sesiones. Termina tu primera sesión en la pestaña Hoy.</div>`;
+ h+="<h2>Mejores pesos</h2>"+(Object.keys(best).length?Object.entries(best).map(([e,v])=>`<div class="card">${e}: <b>${v} kg</b></div>`).join(""):`<div class="card">Anota tus kilos en cada ejercicio para verlos aquí.</div>`);
+ h+="<h2>Historial</h2>"+S.hist.slice(0,10).map(x=>`<div class="card"><b>${x.d}</b><br><small>${new Date(x.t).toLocaleDateString("es-CL")}, ${x.s} series</small></div>`).join("");
+ return h;
+}
+function mas(){
+ return `<h2>${ic("chat",28)} Pregúntale a Claude</h2>
+ <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">${ic("chat",20)}Recetas, ejercicios y metas</a>
+ <div class="card"><small>Dile qué ingredientes tienes y qué objetivo buscas.</small></div>
+ <h2>${ic("share",28)} Compartir</h2>
+ <button class="btn alt" onclick="sh()">${ic("share",20)}Enviar la app a un amigo</button>
+ <div class="card"><small>Para instalarla: menú del navegador, luego “Añadir a pantalla de inicio”. Tus datos se guardan solo en tu teléfono.</small></div>`;
+}
+function sh(){
+ const u=location.href;
+ if(navigator.share){navigator.share({title:"Mi Gym",url:u}).catch(()=>{})}
+ else{try{navigator.clipboard.writeText(u);toast("Enlace copiado")}catch(e){toast("Copia el enlace desde la barra")}}
+}
+function draw(){
+ $("h1").innerHTML=ic("dumb",34)+" Mi Gym";
+ $("#m1").className=S.mode==="descanso"?"on":"";$("#m2").className=S.mode==="trabajo"?"on":"";
+ $("#sub").textContent=(S.mode==="descanso"?"Descanso: ":"Trabajo: ")+S.plan[S.mode].map(x=>x[0].slice(0,3)).join(", ");
+ $("#v").innerHTML={hoy,plan,sup,prog,mas}[S.tab]();
+ $("#nav").innerHTML=[["hoy","Hoy"],["plan","Semana"],["sup","Vitaminas"],["prog","Progreso"],["mus","Música"],["mas","Más"]].map(([k,l])=>k==="mus"?`<a class="nl" href="${YM}" ${YM.startsWith("http")?'target="_blank" rel="noopener"':""}>${ic(NI[k],22)}${l}</a>`:`<button class="${S.tab===k?"on":""}" onclick="S.tab='${k}';save();draw()">${ic(NI[k],22)}${l}</button>`).join("");
+}
+$("#m1").onclick=()=>{S.mode="descanso";S.day=0;save();draw()};
+$("#m2").onclick=()=>{S.mode="trabajo";S.day=0;save();draw()};
+draw();
+</script>
+</body></html>
