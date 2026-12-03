@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mi Gym</title>
+<title>Mi Gym</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3B34D9">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
 <style>
 :root{--bg:#EEF1F7;--card:#fff;--ink:#16193A;--mute:#5B6080;--pri:#3B34D9;--onpri:#fff;--acc:#00A6C8;--line:#D9DDEB;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -193,6 +193,6 @@ function draw(){
 }
 $("#m1").onclick=()=>{S.mode="descanso";S.day=0;save();draw()};
 $("#m2").onclick=()=>{S.mode="trabajo";S.day=0;save();draw()};
-draw();
+draw();if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 </script>
 </body></html>
